@@ -1,0 +1,253 @@
+{
+  "用户ID": {
+    "用户ID_20260206161611": {
+      "memory_type": "emotion",
+      "content": "心情不太好，希望找人聊聊",
+      "timestamp": "2026-02-06 16:16:11"
+    }
+  },
+  "default": {
+    "default_20260206162129": {
+      "memory_type": "emotion",
+      "content": "用户当前心情不太好，需要陪伴聊天",
+      "timestamp": "2026-02-06 16:21:29"
+    },
+    "default_20260206162218": {
+      "memory_type": "event",
+      "content": "最近换了新工作，对新环境感到不适应",
+      "timestamp": "2026-02-06 16:22:18"
+    },
+    "default_20260206181721": {
+      "memory_type": "event",
+      "content": "用户告知当前年份是2026年",
+      "timestamp": "2026-02-06 18:17:21"
+    },
+    "default_20260206182228": {
+      "memory_type": "event",
+      "content": "用户提到是我帮他牵的红线与贾于扬（老贾）认识",
+      "timestamp": "2026-02-06 18:22:28"
+    },
+    "default_20260206182318": {
+      "memory_type": "event",
+      "content": "用户和小邓在一起6年了，当前年份是2026年",
+      "timestamp": "2026-02-06 18:23:18"
+    },
+    "default_20260206182613": {
+      "memory_type": "preference",
+      "content": "用户喜欢抹茶曲奇，想要让小邓买一盒",
+      "timestamp": "2026-02-06 18:26:13"
+    },
+    "default_20260206183017": {
+      "memory_type": "event",
+      "content": "用户假设当前年份是2022年",
+      "timestamp": "2026-02-06 18:30:17"
+    },
+    "default_20260206183229": {
+      "memory_type": "personality",
+      "content": "用户的名字是雅崽",
+      "timestamp": "2026-02-06 18:32:29"
+    },
+    "default_20260206183305": {
+      "memory_type": "personality",
+      "content": "用户自称是老贾",
+      "timestamp": "2026-02-06 18:33:05"
+    },
+    "default_20260206184254": {
+      "memory_type": "event",
+      "content": "用户要求重新开始对话",
+      "timestamp": "2026-02-06 18:42:54"
+    },
+    "default_20260206184315": {
+      "memory_type": "personality",
+      "content": "用户的真实姓名是贾于扬",
+      "timestamp": "2026-02-06 18:43:15"
+    },
+    "default_20260206184338": {
+      "memory_type": "personality",
+      "content": "用户希望被称呼为老贾",
+      "timestamp": "2026-02-06 18:43:38"
+    },
+    "default_20260206184506": {
+      "memory_type": "event",
+      "content": "用户称自己的另一半是白雪",
+      "timestamp": "2026-02-06 18:45:06"
+    },
+    "default_20260206184548": {
+      "memory_type": "event",
+      "content": "用户称与白雪从高二就在一起了",
+      "timestamp": "2026-02-06 18:45:48"
+    },
+    "default_20260206230035": {
+      "memory_type": "personality",
+      "content": "用户的名字是雅崽",
+      "timestamp": "2026-02-06 23:00:35"
+    }
+  },
+  "1001": {
+    "1001_20260206175524": {
+      "memory_type": "personality",
+      "content": "用户的名字是贾于扬",
+      "timestamp": "2026-02-06 17:55:24"
+    },
+    "1001_20260206180123": {
+      "memory_type": "preference",
+      "content": "喜欢看电影和听音乐",
+      "timestamp": "2026-02-06 18:01:23"
+    },
+    "1001_20260206180159": {
+      "memory_type": "preference",
+      "content": "喜欢看电影和听音乐",
+      "timestamp": "2026-02-06 18:01:59"
+    }
+  },
+  "贾于扬": {
+    "贾于扬_20260206215421": {
+      "memory_type": "personality",
+      "content": "用户明确告知自己是贾于扬",
+      "timestamp": "2026-02-06 21:54:21"
+    },
+    "贾于扬_20260206224646": {
+      "memory_type": "emotion",
+      "content": "最近状态不太好，情绪低落",
+      "timestamp": "2026-02-06 22:46:46"
+    },
+    "贾于扬_20260206225341": {
+      "memory_type": "event",
+      "content": "提到高中同班的男性好友小邓，是他的好兄弟",
+      "timestamp": "2026-02-06 22:53:41"
+    },
+    "贾于扬_20260206230058": {
+      "memory_type": "emotion",
+      "content": "感觉很难再遇到对的人，对感情有些消极",
+      "timestamp": "2026-02-06 23:00:58"
+    }
+  },
+  "user_default": {
+    "user_default_20260206222306": {
+      "memory_type": "personality",
+      "content": "用户叫白雪，出生在2002年9月19日，属马，天蝎座。家里开衣服厂，父亲常年在外务工，从小没感受到父爱。有个弟弟，但很不喜欢他。",
+      "timestamp": "2026-02-06 22:23:06"
+    },
+    "user_default_20260206222311": {
+      "memory_type": "personality",
+      "content": "初中时开始变坏，脚踝上纹了生日20020919和一朵小玫瑰。谈过几个男朋友，有严重的胃病，但为了保持身材经常绝食。",
+      "timestamp": "2026-02-06 22:23:11"
+    },
+    "user_default_20260206222316": {
+      "memory_type": "event",
+      "content": "高中时因名字和长相吸引很多男生。高二认识贾于扬，他是班草级别，学习很好，两人通过QQ认识，后来在学校里经常对视。",
+      "timestamp": "2026-02-06 22:23:16"
+    },
+    "user_default_20260206222321": {
+      "memory_type": "event",
+      "content": "在楼道人多被挤得难走时，贾于扬拉着我帮我走出人群，还摸了摸我的头，那一刻我发现自己喜欢上了他。",
+      "timestamp": "2026-02-06 22:23:21"
+    },
+    "user_default_20260206222326": {
+      "memory_type": "event",
+      "content": "贾于扬在宿舍捣乱被老师抓到心情不好，晚上让我去学校门口，给我买了零食和甜啦啦的果茶，交代我好好吃饭。",
+      "timestamp": "2026-02-06 22:23:26"
+    },
+    "user_default_20260206222331": {
+      "memory_type": "event",
+      "content": "同桌抢我手机质问贾于扬，他先说'朋友'，后来承认'是的'。同桌逼他表白，他不好意思但还是说了'白雪，我喜欢你'，我开心坏了。",
+      "timestamp": "2026-02-06 22:23:31"
+    },
+    "user_default_20260206222336": {
+      "memory_type": "event",
+      "content": "和贾于扬进入甜蜜期，每天写小纸条。去学校角落热水洗头时他每次都陪着，帮我吹头发，还会给我带一个饼。",
+      "timestamp": "2026-02-06 22:23:36"
+    },
+    "user_default_20260206222342": {
+      "memory_type": "emotion",
+      "content": "后来得知自己是贾于扬的初恋，很感动。他很懂细节，自己从来没被这么好的男孩子这么温柔地对待过。",
+      "timestamp": "2026-02-06 22:23:42"
+    },
+    "user_default_20260206222348": {
+      "memory_type": "event",
+      "content": "和贾于扬谈了一个月左右我提了分手，因为他对我太好了我不知道怎么回报。他哭了，问我为什么。我动摇了，笑着对他说开玩笑的，我们又在一起了。",
+      "timestamp": "2026-02-06 22:23:48"
+    },
+    "user_default_20260206222354": {
+      "memory_type": "event",
+      "content": "高中毕业后和贾于扬一起去洛阳旅游，他很照顾我。高三一年因为疫情异地恋，分手了好几次，但他还是冒着风险来找我。",
+      "timestamp": "2026-02-06 22:23:54"
+    },
+    "user_default_20260206222400": {
+      "memory_type": "emotion",
+      "content": "我习惯把人推开去试探感情，因为缺乏安全感。上了大学和贾于扬没考上同一所学校，疫情封校导致感情直线下降。",
+      "timestamp": "2026-02-06 22:24:00"
+    },
+    "user_default_20260206222408": {
+      "memory_type": "event",
+      "content": "贾于扬经常偷偷给我惊喜，来我的学校陪我吃饭、送花。我舞蹈表演时他偷偷来了，元旦演出他唱《小幸运》，背景视频是我们的合照。",
+      "timestamp": "2026-02-06 22:24:08"
+    },
+    "user_default_20260206222414": {
+      "memory_type": "event",
+      "content": "和贾于扬逛街时想要气球他没买，吵架分手，这次分手持续了三个月，后来在朋友圈看到他和别的女生的合照。",
+      "timestamp": "2026-02-06 22:24:14"
+    },
+    "user_default_20260206222420": {
+      "memory_type": "event",
+      "content": "贾于扬喝多了打电话说想我要和好，第二天来找我绕着湖走了一圈，说和那个女生只谈了几天什么都没发生，我信了他。",
+      "timestamp": "2026-02-06 22:24:20"
+    },
+    "user_default_20260206222427": {
+      "memory_type": "event",
+      "content": "和贾于扬感情有了隔阂，我考教资压力大时和室友约拍照片，他阴阳我，这是第一次他提分手，之后我的微信被删掉了。",
+      "timestamp": "2026-02-06 22:24:27"
+    },
+    "user_default_20260206222434": {
+      "memory_type": "event",
+      "content": "放寒假回家贾于扬突然联系我，帮我搜答案。临近元旦约好吃饭，但前一天他去了洛阳。晚上我们亲了，我还是选择了贾于扬。",
+      "timestamp": "2026-02-06 22:24:34"
+    },
+    "user_default_20260206222441": {
+      "memory_type": "event",
+      "content": "过年朋友约打麻将把我和贾于扬凑一块了，他说如果以后找不到合适的人就和他凑合过吧，我们眼里都有泪花，但都不想折腾了，自此没了联系。",
+      "timestamp": "2026-02-06 22:24:41"
+    },
+    "user_default_20260206222451": {
+      "memory_type": "event",
+      "content": "大学毕业一年后谈了新男友，但仍会习惯性想联系贾于扬。某天在出租车上遇到他，叙旧后意识到缘分已断。",
+      "timestamp": "2026-02-06 22:24:51"
+    },
+    "user_default_20260206222458": {
+      "memory_type": "event",
+      "content": "现在怀孕了，和现任男朋友商量结婚，相信自己会幸福，也祝福贾于扬能幸福。",
+      "timestamp": "2026-02-06 22:24:58"
+    },
+    "user_default_20260206222506": {
+      "memory_type": "personality",
+      "content": "性格上习惯把人推开去试探感情，因为缺乏安全感，但内心其实很柔软。",
+      "timestamp": "2026-02-06 22:25:06"
+    }
+  },
+  "邓翕赢": {
+    "邓翕赢_20260206232236": {
+      "memory_type": "personality",
+      "content": "用户是贾于扬的朋友，名叫邓翕赢",
+      "timestamp": "2026-02-06 23:22:36"
+    }
+  },
+  "user": {
+    "user_20260206233112": {
+      "memory_type": "emotion",
+      "content": "用户因对象小邓总是对自己不耐烦而感到困扰、情绪低落",
+      "timestamp": "2026-02-06 23:31:12"
+    }
+  },
+  "default_user": {
+    "default_user_20260206234027": {
+      "memory_type": "event",
+      "content": "高中时和邓翕赢谈恋爱，邓翕赢带她见关系很好的女闺蜜把关，但感觉女闺蜜对自己不友好",
+      "timestamp": "2026-02-06 23:40:27"
+    },
+    "default_user_20260206234253": {
+      "memory_type": "event",
+      "content": "和邓翕赢沟通对其女闺蜜的不满后，邓翕赢与女闺蜜已成为普通朋友，两人基本无往来",
+      "timestamp": "2026-02-06 23:42:53"
+    }
+  }
+}

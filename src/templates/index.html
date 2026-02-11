@@ -1,0 +1,1775 @@
+
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <title>夏天的雪</title>
+
+    <style>
+
+        * {
+
+            margin: 0;
+
+            padding: 0;
+
+            box-sizing: border-box;
+
+            -webkit-tap-highlight-color: transparent;
+
+        }
+
+
+
+        body {
+
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+            background-color: #e5e5e5;
+
+            height: 100vh;
+
+            display: flex;
+
+            flex-direction: column;
+
+            overflow: hidden;
+
+        }
+
+
+
+        /* 主容器 - 优化宽度限制和居中 */
+
+        .app-container {
+
+            max-width: 1000px;
+
+            width: 100%;
+
+            margin: 0 auto;
+
+            background: #fff;
+
+            height: 100%;
+
+            display: flex;
+
+            flex-direction: column;
+
+            box-shadow: 0 0 40px rgba(0,0,0,0.08);
+
+            position: relative;
+
+        }
+
+
+
+        /* 顶部导航栏 - 优化样式 */
+
+        .header {
+
+            background: #ededed;
+
+            color: #000;
+
+            padding: 14px 18px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            border-bottom: 1px solid #dcdcdc;
+
+            z-index: 100;
+
+            flex-shrink: 0;
+
+        }
+
+
+
+        .header-left, .header-right {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 18px;
+
+        }
+
+
+
+        .header-icon {
+
+            font-size: 26px;
+
+            cursor: pointer;
+
+            width: 44px;
+
+            height: 44px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 6px;
+
+            transition: all 0.2s ease;
+
+            color: #333;
+
+        }
+
+
+
+        .header-icon:hover {
+
+            background-color: rgba(0,0,0,0.08);
+
+            transform: scale(1.05);
+
+        }
+
+
+
+        .header-icon:active {
+
+            transform: scale(0.95);
+
+        }
+
+
+
+        .header-center {
+
+            flex: 1;
+
+            text-align: center;
+
+        }
+
+
+
+        .header h1 {
+
+            font-size: 19px;
+
+            font-weight: 500;
+
+            letter-spacing: 0.3px;
+
+        }
+
+
+
+        .header .subtitle {
+
+            font-size: 13px;
+
+            color: #888;
+
+            margin-top: 3px;
+
+            letter-spacing: 0.5px;
+
+        }
+
+
+
+        /* 聊天区域 - 优化滚动和间距 */
+
+        .chat-container {
+
+            flex: 1;
+
+            overflow-y: auto;
+
+            padding: 22px 20px;
+
+            background: #f2f2f2;
+
+            -webkit-overflow-scrolling: touch;
+
+            scroll-behavior: smooth;
+
+        }
+
+
+
+        .message {
+
+            margin-bottom: 18px;
+
+            display: flex;
+
+            align-items: flex-start;
+
+            animation: fadeIn 0.3s ease;
+
+        }
+
+
+
+        @keyframes fadeIn {
+
+            from {
+
+                opacity: 0;
+
+                transform: translateY(10px);
+
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform: translateY(0);
+
+            }
+
+        }
+
+
+
+        .message.user {
+
+            justify-content: flex-end;
+
+        }
+
+
+
+        .avatar {
+
+            width: 46px;
+
+            height: 46px;
+
+            border-radius: 8px;
+
+            margin: 0 14px;
+
+            flex-shrink: 0;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 19px;
+
+            color: white;
+
+            font-weight: bold;
+
+            box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+
+            transition: transform 0.2s ease;
+
+        }
+
+
+
+        .avatar:hover {
+
+            transform: scale(1.08);
+
+        }
+
+
+
+        .message.user .avatar {
+
+            order: 2;
+
+            margin-left: 14px;
+
+            margin-right: 0;
+
+        }
+
+
+
+        .bubble {
+
+            max-width: 62%;
+
+            padding: 13px 17px;
+
+            border-radius: 10px;
+
+            font-size: 15px;
+
+            line-height: 1.65;
+
+            word-wrap: break-word;
+
+            position: relative;
+
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+
+            transition: all 0.2s ease;
+
+        }
+
+
+
+        .bubble:hover {
+
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+
+        }
+
+
+
+        .message.ai .bubble {
+
+            background: white;
+
+            border-radius: 10px;
+
+            margin-left: 14px;
+
+        }
+
+
+
+        .message.user .bubble {
+
+            background: #95ec69;
+
+            border-radius: 10px;
+
+            margin-right: 14px;
+
+        }
+
+
+
+        /* 底部输入区域 - 优化样式和交互 */
+
+        .input-area {
+
+            background: #f7f7f7;
+
+            padding: 14px 18px;
+
+            border-top: 1px solid #dcdcdc;
+
+            display: flex;
+
+            align-items: flex-end;
+
+            gap: 14px;
+
+            flex-shrink: 0;
+
+        }
+
+
+
+        .input-btn {
+
+            width: 42px;
+
+            height: 42px;
+
+            border: none;
+
+            background: none;
+
+            font-size: 27px;
+
+            cursor: pointer;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            color: #333;
+
+            border-radius: 8px;
+
+            transition: all 0.2s ease;
+
+            flex-shrink: 0;
+
+        }
+
+
+
+        .input-btn:hover {
+
+            background-color: rgba(0,0,0,0.06);
+
+            transform: scale(1.08);
+
+        }
+
+
+
+        .input-btn:active {
+
+            transform: scale(0.92);
+
+        }
+
+
+
+        .input-wrapper {
+
+            flex: 1;
+
+            display: flex;
+
+            background: white;
+
+            border-radius: 10px;
+
+            padding: 11px 15px;
+
+            border: 1.5px solid #e0e0e0;
+
+            transition: all 0.2s ease;
+
+        }
+
+
+
+        .input-wrapper:focus-within {
+
+            border-color: #07c160;
+
+            box-shadow: 0 0 0 3px rgba(7, 193, 96, 0.1);
+
+        }
+
+
+
+        textarea {
+
+            flex: 1;
+
+            border: none;
+
+            outline: none;
+
+            resize: none;
+
+            font-size: 15px;
+
+            line-height: 1.5;
+
+            max-height: 120px;
+
+            min-height: 22px;
+
+            font-family: inherit;
+
+            background: transparent;
+
+        }
+
+
+
+        .send-btn {
+
+            background: #07c160;
+
+            color: white;
+
+            border: none;
+
+            padding: 9px 22px;
+
+            border-radius: 8px;
+
+            font-size: 15px;
+
+            cursor: pointer;
+
+            white-space: nowrap;
+
+            font-weight: 500;
+
+            transition: all 0.2s ease;
+
+            flex-shrink: 0;
+
+            box-shadow: 0 2px 6px rgba(7, 193, 96, 0.3);
+
+        }
+
+
+
+        .send-btn:hover {
+
+            background: #06ad56;
+
+            transform: scale(1.05);
+
+            box-shadow: 0 3px 10px rgba(7, 193, 96, 0.4);
+
+        }
+
+
+
+        .send-btn:active {
+
+            background: #059b4d;
+
+            transform: scale(0.95);
+
+        }
+
+
+
+        .send-btn:disabled {
+
+            background: #07c160;
+
+            opacity: 0.5;
+
+            cursor: not-allowed;
+
+            transform: none;
+
+            box-shadow: none;
+
+        }
+
+
+
+        /* 功能菜单 - 优化样式 */
+
+        .menu-overlay {
+
+            position: fixed;
+
+            top: 0;
+
+            left: 0;
+
+            right: 0;
+
+            bottom: 0;
+
+            background: rgba(0,0,0,0.6);
+
+            display: none;
+
+            z-index: 999;
+
+            backdrop-filter: blur(3px);
+
+        }
+
+
+
+        .menu-overlay.show {
+
+            display: block;
+
+            animation: fadeInOverlay 0.2s ease;
+
+        }
+
+
+
+        @keyframes fadeInOverlay {
+
+            from { opacity: 0; }
+
+            to { opacity: 1; }
+
+        }
+
+
+
+        .menu-content {
+
+            position: fixed;
+
+            bottom: 0;
+
+            left: 0;
+
+            right: 0;
+
+            max-width: 1000px;
+
+            margin: 0 auto;
+
+            background: #ffffff;
+
+            border-radius: 20px 20px 0 0;
+
+            padding: 18px;
+
+            z-index: 1000;
+
+            box-shadow: 0 -6px 30px rgba(0,0,0,0.15);
+
+            animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+
+        }
+
+
+
+        @keyframes slideUp {
+
+            from {
+
+                transform: translateY(100%);
+
+            }
+
+            to {
+
+                transform: translateY(0);
+
+            }
+
+        }
+
+
+
+        .menu-grid {
+
+            display: grid;
+
+            grid-template-columns: repeat(4, 1fr);
+
+            gap: 28px 14px;
+
+            padding: 10px 0;
+
+        }
+
+
+
+        .menu-item {
+
+            display: flex;
+
+            flex-direction: column;
+
+            align-items: center;
+
+            gap: 10px;
+
+            cursor: pointer;
+
+            padding: 14px 10px;
+
+            border-radius: 12px;
+
+            transition: all 0.2s ease;
+
+        }
+
+
+
+        .menu-item:hover {
+
+            background-color: rgba(0,0,0,0.05);
+
+            transform: translateY(-2px);
+
+        }
+
+
+
+        .menu-item:active {
+
+            transform: translateY(0) scale(0.95);
+
+        }
+
+
+
+        .menu-icon {
+
+            width: 62px;
+
+            height: 62px;
+
+            border-radius: 16px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 32px;
+
+            transition: transform 0.3s ease;
+
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+
+        }
+
+
+
+        .menu-item:active .menu-icon {
+
+            transform: scale(0.9);
+
+        }
+
+
+
+        .menu-text {
+
+            font-size: 13px;
+
+            color: #333;
+
+            font-weight: 500;
+
+        }
+
+
+
+        /* 菜单颜色 - 优化渐变 */
+
+        .menu-icon.camera { background: linear-gradient(135deg, #ffb347 0%, #ff9500 100%); color: white; }
+
+        .menu-icon.photo { background: linear-gradient(135deg, #ffb347 0%, #ff9500 100%); color: white; }
+
+        .menu-icon.video { background: linear-gradient(135deg, #5dd9d6 0%, #4ecdc4 100%); color: white; }
+
+        .menu-icon.voice-call { background: linear-gradient(135deg, #5dd9d6 0%, #4ecdc4 100%); color: white; }
+
+        .menu-icon.redpacket { background: linear-gradient(135deg, #ff6b6b 0%, #ee5a5a 100%); color: white; }
+
+        .menu-icon.transfer { background: linear-gradient(135deg, #ff6b6b 0%, #ee5a5a 100%); color: white; }
+
+        .menu-icon.location { background: linear-gradient(135deg, #5dd9d6 0%, #4ecdc4 100%); color: white; }
+
+        .menu-icon.file { background: linear-gradient(135deg, #5dd9d6 0%, #4ecdc4 100%); color: white; }
+
+        .menu-icon.card { background: linear-gradient(135deg, #ffb347 0%, #ff9500 100%); color: white; }
+
+        .menu-icon.favorite { background: linear-gradient(135deg, #ffb347 0%, #ff9500 100%); color: white; }
+
+        .menu-icon.more { background: linear-gradient(135deg, #a8a8a8 0%, #888888 100%); color: white; }
+
+        .menu-icon.voice { background: linear-gradient(135deg, #5dd9d6 0%, #4ecdc4 100%); color: white; }
+
+
+
+        /* 正在输入提示 - 优化样式 */
+
+        .typing-indicator {
+
+            font-size: 13px;
+
+            color: #888;
+
+            padding: 10px 22px;
+
+            display: none;
+
+            text-align: center;
+
+            background: #f5f5f5;
+
+            font-weight: 500;
+
+        }
+
+
+
+        /* 滚动条美化 - 更精致的样式 */
+
+        .chat-container::-webkit-scrollbar {
+
+            width: 7px;
+
+        }
+
+
+
+        .chat-container::-webkit-scrollbar-track {
+
+            background: #f2f2f2;
+
+            border-radius: 10px;
+
+        }
+
+
+
+        .chat-container::-webkit-scrollbar-thumb {
+
+            background: #c5c5c5;
+
+            border-radius: 10px;
+
+            transition: background 0.2s ease;
+
+        }
+
+
+
+        .chat-container::-webkit-scrollbar-thumb:hover {
+
+            background: #b0b0b0;
+
+        }
+
+
+
+        /* ========== 响应式设计 - 优化 ========== */
+
+
+
+        /* 平板端 */
+
+        @media (max-width: 768px) {
+
+            .app-container {
+
+                max-width: 100%;
+
+                box-shadow: none;
+
+            }
+
+
+
+            .header {
+
+                padding: 12px 14px;
+
+            }
+
+
+
+            .header h1 {
+
+                font-size: 17px;
+
+            }
+
+
+
+            .header-icon {
+
+                width: 38px;
+
+                height: 38px;
+
+                font-size: 23px;
+
+                gap: 14px;
+
+            }
+
+
+
+            .header-left, .header-right {
+
+                gap: 14px;
+
+            }
+
+
+
+            .avatar {
+
+                width: 42px;
+
+                height: 42px;
+
+            }
+
+
+
+            .bubble {
+
+                max-width: 68%;
+
+                font-size: 15px;
+
+                padding: 11px 15px;
+
+            }
+
+
+
+            .input-area {
+
+                padding: 12px 14px;
+
+                gap: 12px;
+
+            }
+
+
+
+            .input-btn {
+
+                width: 38px;
+
+                height: 38px;
+
+                font-size: 25px;
+
+            }
+
+
+
+            .menu-grid {
+
+                gap: 22px 12px;
+
+            }
+
+
+
+            .menu-icon {
+
+                width: 58px;
+
+                height: 58px;
+
+                font-size: 29px;
+
+            }
+
+        }
+
+
+
+        /* 手机端 */
+
+        @media (max-width: 480px) {
+
+            .app-container {
+
+                max-width: 100%;
+
+            }
+
+
+
+            .header {
+
+                padding: 10px 12px;
+
+            }
+
+
+
+            .header h1 {
+
+                font-size: 16px;
+
+            }
+
+
+
+            .header .subtitle {
+
+                font-size: 12px;
+
+            }
+
+
+
+            .header-icon {
+
+                width: 36px;
+
+                height: 36px;
+
+                font-size: 21px;
+
+            }
+
+
+
+            .header-left, .header-right {
+
+                gap: 10px;
+
+            }
+
+
+
+            .chat-container {
+
+                padding: 16px 12px;
+
+            }
+
+
+
+            .message {
+
+                margin-bottom: 14px;
+
+            }
+
+
+
+            .avatar {
+
+                width: 38px;
+
+                height: 38px;
+
+                font-size: 17px;
+
+                margin: 0 10px;
+
+            }
+
+
+
+            .message.user .avatar {
+
+                margin-left: 10px;
+
+            }
+
+
+
+            .bubble {
+
+                max-width: 75%;
+
+                font-size: 15px;
+
+                padding: 10px 13px;
+
+                line-height: 1.5;
+
+            }
+
+
+
+            .input-area {
+
+                padding: 10px 12px;
+
+                gap: 10px;
+
+            }
+
+
+
+            .input-btn {
+
+                width: 36px;
+
+                height: 36px;
+
+                font-size: 23px;
+
+            }
+
+
+
+            .input-wrapper {
+
+                padding: 10px 12px;
+
+                border-radius: 8px;
+
+            }
+
+
+
+            .send-btn {
+
+                padding: 7px 16px;
+
+                font-size: 14px;
+
+            }
+
+
+
+            .menu-content {
+
+                padding: 14px;
+
+                border-radius: 18px 18px 0 0;
+
+            }
+
+
+
+            .menu-grid {
+
+                gap: 20px 10px;
+
+            }
+
+
+
+            .menu-icon {
+
+                width: 54px;
+
+                height: 54px;
+
+                font-size: 26px;
+
+                border-radius: 14px;
+
+            }
+
+
+
+            .menu-text {
+
+                font-size: 12px;
+
+            }
+
+
+
+            .menu-item {
+
+                padding: 12px 8px;
+
+            }
+
+
+
+            .typing-indicator {
+
+                padding: 8px 16px;
+
+                font-size: 12px;
+
+            }
+
+        }
+
+
+
+        /* 超小屏手机 */
+
+        @media (max-width: 360px) {
+
+            .header h1 {
+
+                font-size: 15px;
+
+            }
+
+
+
+            .bubble {
+
+                font-size: 14px;
+
+                padding: 9px 12px;
+
+            }
+
+
+
+            .input-btn {
+
+                width: 34px;
+
+                height: 34px;
+
+                font-size: 22px;
+
+            }
+
+
+
+            .menu-icon {
+
+                width: 50px;
+
+                height: 50px;
+
+                font-size: 24px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- 顶部导航栏 -->
+
+        <div class="header">
+
+            <div class="header-left">
+
+                <div class="header-icon" onclick="goBack()">‹</div>
+
+            </div>
+
+            <div class="header-center">
+
+                <h1>白雪</h1>
+
+                <div class="subtitle">夏天的雪</div>
+
+            </div>
+
+            <div class="header-right">
+
+                <div class="header-icon" onclick="showMore()">•••</div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- 聊天区域 -->
+
+        <div class="chat-container" id="chatContainer">
+
+            <div class="message ai">
+
+                <div class="avatar" style="background: #07c160;">白</div>
+
+                <div class="bubble" id="welcomeMsg">嗨～</div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- 正在输入提示 -->
+
+        <div class="typing-indicator" id="typingIndicator">
+
+            正在输入中...
+
+        </div>
+
+
+
+        <!-- 底部输入区域 -->
+
+        <div class="input-area">
+
+            <button class="input-btn" onclick="toggleVoice()">🎤</button>
+
+            <div class="input-wrapper">
+
+                <textarea 
+
+                    id="messageInput" 
+
+                    placeholder=""
+
+                    rows="1"
+
+                    onkeydown="handleKeyDown(event)"
+
+                    oninput="autoResize(this); toggleSendBtn()"></textarea>
+
+            </div>
+
+            <button class="input-btn" onclick="toggleEmoji()">😊</button>
+
+            <button class="input-btn" onclick="showMenu()">⊕</button>
+
+            <button class="send-btn" id="sendBtn" onclick="sendMessage()" style="display: none;">发送</button>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- 功能菜单 -->
+
+    <div class="menu-overlay" id="menuOverlay" onclick="hideMenu()">
+
+        <div class="menu-content" onclick="event.stopPropagation()">
+
+            <div class="menu-grid">
+
+                <div class="menu-item" onclick="menuClick('camera')">
+
+                    <div class="menu-icon camera">📷</div>
+
+                    <div class="menu-text">拍照</div>
+
+                </div>
+
+                <div class="menu-item" onclick="menuClick('photo')">
+
+                    <div class="menu-icon photo">🖼️</div>
+
+                    <div class="menu-text">相册</div>
+
+                </div>
+
+                <div class="menu-item" onclick="menuClick('video')">
+
+                    <div class="menu-icon video">📹</div>
+
+                    <div class="menu-text">视频通话</div>
+
+                </div>
+
+                <div class="menu-item" onclick="menuClick('voice-call')">
+
+                    <div class="menu-icon voice-call">📞</div>
+
+                    <div class="menu-text">语音通话</div>
+
+                </div>
+
+                <div class="menu-item" onclick="menuClick('redpacket')">
+
+                    <div class="menu-icon redpacket">🧧</div>
+
+                    <div class="menu-text">红包</div>
+
+                </div>
+
+                <div class="menu-item" onclick="menuClick('transfer')">
+
+                    <div class="menu-icon transfer">💰</div>
+
+                    <div class="menu-text">转账</div>
+
+                </div>
+
+                <div class="menu-item" onclick="menuClick('location')">
+
+                    <div class="menu-icon location">📍</div>
+
+                    <div class="menu-text">位置</div>
+
+                </div>
+
+                <div class="menu-item" onclick="menuClick('file')">
+
+                    <div class="menu-icon file">📎</div>
+
+                    <div class="menu-text">文件</div>
+
+                </div>
+
+                <div class="menu-item" onclick="menuClick('card')">
+
+                    <div class="menu-icon card">💳</div>
+
+                    <div class="menu-text">名片</div>
+
+                </div>
+
+                <div class="menu-item" onclick="menuClick('favorite')">
+
+                    <div class="menu-icon favorite">⭐</div>
+
+                    <div class="menu-text">收藏</div>
+
+                </div>
+
+                <div class="menu-item" onclick="menuClick('more')">
+
+                    <div class="menu-icon more">•••</div>
+
+                    <div class="menu-text">更多</div>
+
+                </div>
+
+                <div class="menu-item" onclick="menuClick('voice')">
+
+                    <div class="menu-icon voice">🎙️</div>
+
+                    <div class="menu-text">语音输入</div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <script>
+
+
+
+        // 随机欢迎语（不透露个人信息）
+
+        const welcomeMessages = [
+
+            "嗨～",
+
+            "你好～",
+
+            "在呢～",
+
+            "嗨，在吗？",
+
+            "来啦～",
+
+            "哈喽～"
+
+        ];
+
+        
+
+        // 随机选择欢迎语
+
+        const randomWelcome = welcomeMessages[Math.floor(Math.random() * welcomeMessages.length)];
+
+        document.getElementById('welcomeMsg').textContent = randomWelcome;
+
+
+
+        const chatContainer = document.getElementById('chatContainer');
+
+        const messageInput = document.getElementById('messageInput');
+
+        const sendBtn = document.getElementById('sendBtn');
+
+        const typingIndicator = document.getElementById('typingIndicator');
+
+        const menuOverlay = document.getElementById('menuOverlay');
+
+        const plusBtn = document.querySelector('.input-btn[onclick="showMenu()"]');
+
+
+
+        // 持久化user_id
+
+        let user_id = localStorage.getItem('baixue_user_id') || 'user_' + Date.now();
+
+        localStorage.setItem('baixue_user_id', user_id);
+
+        let conversation_id = null;
+
+
+
+        // 自动调整文本框高度
+
+        function autoResize(textarea) {
+
+            textarea.style.height = 'auto';
+
+            textarea.style.height = Math.min(textarea.scrollHeight, 120) + 'px';
+
+        }
+
+
+
+        // 切换发送按钮
+
+        function toggleSendBtn() {
+
+            const hasContent = messageInput.value.trim().length > 0;
+
+            if (hasContent) {
+
+                sendBtn.style.display = 'block';
+
+                plusBtn.style.display = 'none';
+
+            } else {
+
+                sendBtn.style.display = 'none';
+
+                plusBtn.style.display = 'block';
+
+            }
+
+        }
+
+
+
+        // 处理回车发送
+
+        function handleKeyDown(event) {
+
+            if (event.key === 'Enter' && !event.shiftKey) {
+
+                event.preventDefault();
+
+                sendMessage();
+
+            }
+
+        }
+
+
+
+        // 添加消息
+
+        function addMessage(content, isUser) {
+
+            const messageDiv = document.createElement('div');
+
+            messageDiv.className = 'message ' + (isUser ? 'user' : 'ai');
+
+            
+
+            const avatar = document.createElement('div');
+
+            avatar.className = 'avatar';
+
+            avatar.textContent = isUser ? '我' : '白';
+
+            avatar.style.background = isUser ? '#95ec69' : '#07c160';
+
+            
+
+            const bubble = document.createElement('div');
+
+            bubble.className = 'bubble';
+
+            bubble.textContent = content;
+
+            
+
+            if (isUser) {
+
+                messageDiv.appendChild(bubble);
+
+                messageDiv.appendChild(avatar);
+
+            } else {
+
+                messageDiv.appendChild(avatar);
+
+                messageDiv.appendChild(bubble);
+
+            }
+
+            
+
+            chatContainer.appendChild(messageDiv);
+
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+
+        }
+
+
+
+        // 发送消息
+
+        async function sendMessage() {
+
+            const content = messageInput.value.trim();
+
+            if (!content) return;
+
+
+
+            addMessage(content, true);
+
+            messageInput.value = '';
+
+            messageInput.style.height = 'auto';
+
+            sendBtn.disabled = true;
+
+            typingIndicator.style.display = 'block';
+
+            toggleSendBtn();
+
+
+
+            try {
+
+                const response = await fetch('/api/chat', {
+
+                    method: 'POST',
+
+                    headers: {
+
+                        'Content-Type': 'application/json',
+
+                    },
+
+                    body: JSON.stringify({
+
+                        user_id: user_id,
+
+                        message: content,
+
+                        conversation_id: conversation_id
+
+                    })
+
+                });
+
+
+
+                const data = await response.json();
+
+                
+
+                if (data.code === 0) {
+
+                    if (data.data.conversation_id) {
+
+                        conversation_id = data.data.conversation_id;
+
+                    }
+
+                    // 处理多条消息
+
+                    if (data.data.messages && Array.isArray(data.data.messages)) {
+
+                        // 分条发送，模拟真实聊天
+
+                        data.data.messages.forEach((msg, index) => {
+
+                            setTimeout(() => {
+
+                                addMessage(msg, false);
+
+                            }, index * 800); // 每条消息间隔800ms
+
+                        });
+
+                    } else {
+
+                        // 单条消息
+
+                        addMessage(data.data.response, false);
+
+                    }
+
+                } else {
+
+                    addMessage('抱歉，我现在无法回应。', false);
+
+                }
+
+            } catch (error) {
+
+                addMessage('网络错误，请稍后重试。', false);
+
+            } finally {
+
+                sendBtn.disabled = false;
+
+                typingIndicator.style.display = 'none';
+
+            }
+
+        }
+
+
+
+        // 显示菜单
+
+        function showMenu() {
+
+            menuOverlay.classList.add('show');
+
+        }
+
+
+
+        // 隐藏菜单
+
+        function hideMenu() {
+
+            menuOverlay.classList.remove('show');
+
+        }
+
+
+
+        // 菜单点击
+
+        function menuClick(type) {
+
+            hideMenu();
+
+            addMessage(`[${type}] 功能暂未开放`, false);
+
+        }
+
+
+
+        // 切换语音
+
+        function toggleVoice() {
+
+            addMessage('🎤 语音输入功能暂未开放', false);
+
+        }
+
+
+
+        // 切换表情
+
+        function toggleEmoji() {
+
+            addMessage('😊 表情功能暂未开放', false);
+
+        }
+
+
+
+        // 返回
+
+        function goBack() {
+
+            if (confirm('确定要返回吗？')) {
+
+                window.history.back();
+
+            }
+
+        }
+
+
+
+        // 更多
+
+        function showMore() {
+
+            addMessage('••• 更多功能暂未开放', false);
+
+        }
+
+    </script>
+
+</body>
+
+</html>
+

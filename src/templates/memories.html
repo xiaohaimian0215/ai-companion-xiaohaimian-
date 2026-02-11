@@ -1,0 +1,869 @@
+
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <title>白雪 - 记忆管理</title>
+
+    <style>
+
+        * {
+
+            margin: 0;
+
+            padding: 0;
+
+            box-sizing: border-box;
+
+        }
+
+
+
+        body {
+
+            font-family: 'Courier New', monospace;
+
+            background: #0a0a0a;
+
+            color: #00ff00;
+
+            padding: 20px;
+
+            min-height: 100vh;
+
+        }
+
+
+
+        /* 赛博朋克背景 */
+
+        body::before {
+
+            content: '';
+
+            position: fixed;
+
+            top: 0;
+
+            left: 0;
+
+            right: 0;
+
+            bottom: 0;
+
+            background: 
+
+                linear-gradient(90deg, transparent 95%, rgba(0,255,0,0.1) 95%),
+
+                linear-gradient(transparent 95%, rgba(0,255,0,0.1) 95%);
+
+            background-size: 20px 20px;
+
+            animation: scanline 8s linear infinite;
+
+            pointer-events: none;
+
+            z-index: 0;
+
+        }
+
+
+
+        @keyframes scanline {
+
+            0% { background-position: 0 0; }
+
+            100% { background-position: 20px 20px; }
+
+        }
+
+
+
+        .container {
+
+            max-width: 1200px;
+
+            margin: 0 auto;
+
+            position: relative;
+
+            z-index: 1;
+
+        }
+
+
+
+        /* 霓虹灯标题 */
+
+        .header {
+
+            background: linear-gradient(135deg, #0ff 0%, #f0f 100%);
+
+            -webkit-background-clip: text;
+
+            -webkit-text-fill-color: transparent;
+
+            text-align: center;
+
+            margin-bottom: 30px;
+
+            animation: glow 2s ease-in-out infinite alternate;
+
+            padding: 20px;
+
+            border: 2px solid #0ff;
+
+            box-shadow: 0 0 10px #0ff, inset 0 0 10px rgba(0,255,255,0.3);
+
+        }
+
+
+
+        @keyframes glow {
+
+            from { text-shadow: 0 0 5px #0ff, 0 0 10px #0ff; }
+
+            to { text-shadow: 0 0 10px #f0f, 0 0 20px #f0f; }
+
+        }
+
+
+
+        /* 登录框 */
+
+        .login-box {
+
+            background: rgba(0,0,0,0.8);
+
+            border: 2px solid #0ff;
+
+            padding: 30px;
+
+            border-radius: 10px;
+
+            box-shadow: 0 0 20px rgba(0,255,255,0.5), inset 0 0 20px rgba(0,255,255,0.1);
+
+            max-width: 400px;
+
+            margin: 50px auto;
+
+            animation: flicker 3s infinite;
+
+        }
+
+
+
+        @keyframes flicker {
+
+            0%, 100% { opacity: 1; }
+
+            50% { opacity: 0.95; }
+
+        }
+
+
+
+        .form-group {
+
+            margin-bottom: 20px;
+
+        }
+
+
+
+        .form-group label {
+
+            display: block;
+
+            margin-bottom: 10px;
+
+            color: #0ff;
+
+            font-size: 14px;
+
+        }
+
+
+
+        .form-group input, .form-group textarea {
+
+            width: 100%;
+
+            padding: 12px;
+
+            background: rgba(0,0,0,0.9);
+
+            border: 1px solid #0ff;
+
+            border-radius: 5px;
+
+            color: #00ff00;
+
+            font-size: 16px;
+
+            font-family: 'Courier New', monospace;
+
+        }
+
+
+
+        .form-group input:focus, .form-group textarea:focus {
+
+            outline: none;
+
+            box-shadow: 0 0 10px #0ff;
+
+        }
+
+
+
+        /* 赛博朋克按钮 */
+
+        .btn {
+
+            background: linear-gradient(135deg, #0ff 0%, #f0f 100%);
+
+            color: #000;
+
+            border: none;
+
+            padding: 12px 24px;
+
+            border-radius: 5px;
+
+            cursor: pointer;
+
+            font-size: 15px;
+
+            font-weight: bold;
+
+            width: 100%;
+
+            transition: all 0.3s;
+
+            text-transform: uppercase;
+
+            letter-spacing: 2px;
+
+        }
+
+
+
+        .btn:hover {
+
+            transform: scale(1.05);
+
+            box-shadow: 0 0 20px #0ff;
+
+        }
+
+
+
+        .btn:disabled {
+
+            opacity: 0.5;
+
+            cursor: not-allowed;
+
+        }
+
+
+
+        .btn-danger {
+
+            background: linear-gradient(135deg, #ff0044 0%, #ff0000 100%);
+
+            color: #fff;
+
+        }
+
+
+
+        .btn-danger:hover {
+
+            box-shadow: 0 0 20px #ff0000;
+
+        }
+
+
+
+        .btn-small {
+
+            padding: 6px 12px;
+
+            font-size: 12px;
+
+            width: auto;
+
+        }
+
+
+
+        /* 记忆卡片 */
+
+        .memory-list {
+
+            display: grid;
+
+            gap: 20px;
+
+        }
+
+
+
+        .memory-card {
+
+            background: rgba(0,0,0,0.8);
+
+            border: 1px solid #0ff;
+
+            padding: 20px;
+
+            border-radius: 10px;
+
+            box-shadow: 0 0 15px rgba(0,255,255,0.3);
+
+            transition: all 0.3s;
+
+        }
+
+
+
+        .memory-card:hover {
+
+            transform: translateY(-5px);
+
+            box-shadow: 0 0 30px rgba(0,255,255,0.6);
+
+        }
+
+
+
+        .memory-card h3 {
+
+            color: #f0f;
+
+            margin-bottom: 10px;
+
+            font-size: 16px;
+
+            text-transform: uppercase;
+
+        }
+
+
+
+        .memory-card p {
+
+            color: #00ff00;
+
+            margin-bottom: 10px;
+
+            line-height: 1.6;
+
+            font-size: 14px;
+
+        }
+
+
+
+        .memory-card .info {
+
+            color: #0ff;
+
+            font-size: 12px;
+
+            margin-bottom: 15px;
+
+        }
+
+
+
+        .memory-card .actions {
+
+            display: flex;
+
+            gap: 10px;
+
+        }
+
+
+
+        /* 添加记忆区域 */
+
+        .add-memory-box {
+
+            background: rgba(0,0,0,0.8);
+
+            border: 2px solid #f0f;
+
+            padding: 20px;
+
+            border-radius: 10px;
+
+            margin-bottom: 20px;
+
+            box-shadow: 0 0 20px rgba(255,0,255,0.3);
+
+        }
+
+
+
+        .add-memory-box h3 {
+
+            color: #f0f;
+
+            margin-bottom: 15px;
+
+        }
+
+
+
+        .add-memory-box .example {
+
+            background: rgba(0,255,255,0.1);
+
+            padding: 10px;
+
+            border-radius: 5px;
+
+            margin-bottom: 15px;
+
+            font-size: 13px;
+
+            color: #0ff;
+
+            border-left: 3px solid #f0f;
+
+        }
+
+
+
+        /* 加载动画 */
+
+        .loading {
+
+            display: inline-block;
+
+            width: 20px;
+
+            height: 20px;
+
+            border: 2px solid #000;
+
+            border-top: 2px solid #0ff;
+
+            border-radius: 50%;
+
+            animation: spin 1s linear infinite;
+
+            margin-right: 5px;
+
+        }
+
+
+
+        @keyframes spin {
+
+            0% { transform: rotate(0deg); }
+
+            100% { transform: rotate(360deg); }
+
+        }
+
+
+
+        .error {
+
+            color: #ff0000;
+
+            margin-top: 10px;
+
+            font-size: 14px;
+
+        }
+
+
+
+        .success {
+
+            color: #00ff00;
+
+            margin-top: 10px;
+
+            font-size: 14px;
+
+        }
+
+
+
+        /* 响应式设计 */
+
+        @media (max-width: 768px) {
+
+            body {
+
+                padding: 10px;
+
+            }
+
+
+
+            .login-box {
+
+                padding: 20px;
+
+                margin: 30px auto;
+
+            }
+
+
+
+            .memory-card {
+
+                padding: 15px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="header">
+
+            <h1>⚡ 记忆管理系统 ⚡</h1>
+
+        </div>
+
+
+
+        <div id="loginForm" class="login-box">
+
+            <h2 style="text-align: center; margin-bottom: 20px; color: #0ff;">● 管理员登录 ●</h2>
+
+            <div class="form-group">
+
+                <label for="password">>>> 输入访问密钥</label>
+
+                <input type="password" id="password" placeholder="••••••••">
+
+            </div>
+
+            <button class="btn" onclick="login()">▶ 访问系统</button>
+
+            <div id="loginError" class="error"></div>
+
+        </div>
+
+
+
+        <div id="memoryManager" style="display: none;">
+
+            <div class="add-memory-box">
+
+                <h3>>> 添加新记忆</h3>
+
+                <div class="example">
+
+                    💡 系统提示：输入任意格式的故事或聊天记录，AI会自动提取关键信息！
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="originalStory">>>> 原始故事 / 聊天记录</label>
+
+                    <textarea id="originalStory" rows="6" placeholder="输入故事内容..."></textarea>
+
+                </div>
+
+                <button class="btn" id="addBtn" onclick="addMemory()">
+
+                    <span id="addBtnText">🤖 AI提取并添加记忆</span>
+
+                </button>
+
+                <div id="addResult" style="margin-top: 10px;"></div>
+
+            </div>
+
+
+
+            <div id="memoryList" class="memory-list"></div>
+
+        </div>
+
+    </div>
+
+
+
+    <script>
+
+        let isLoggedIn = false;
+
+
+
+        function login() {
+
+            const password = document.getElementById('password').value;
+
+            const errorDiv = document.getElementById('loginError');
+
+            
+
+            if (password === 'jyy123') {
+
+                isLoggedIn = true;
+
+                document.getElementById('loginForm').style.display = 'none';
+
+                document.getElementById('memoryManager').style.display = 'block';
+
+                loadMemories();
+
+            } else {
+
+                errorDiv.textContent = '× 访问密钥错误';
+
+            }
+
+        }
+
+
+
+        async function loadMemories() {
+
+            try {
+
+                const response = await fetch('/api/admin/memories?password=jyy123');
+
+                const data = await response.json();
+
+                
+
+                if (data.code === 0) {
+
+                    const listDiv = document.getElementById('memoryList');
+
+                    listDiv.innerHTML = '';
+
+                    
+
+                    if (data.data.length === 0) {
+
+                        listDiv.innerHTML = '<div style="text-align: center; color: #0ff; padding: 20px;">⚠ 暂无记忆数据</div>';
+
+                        return;
+
+                    }
+
+                    
+
+                    data.data.forEach(memory => {
+
+                        const card = document.createElement('div');
+
+                        card.className = 'memory-card';
+
+                        card.innerHTML = `
+
+                            <h3>● ${memory.age_period}</h3>
+
+                            <p>${memory.original_story}</p>
+
+                            <div class="info">◆ 提取信息：${memory.extracted_info || '无'}</div>
+
+                            <div class="info">◆ 创建时间：${memory.created_at}</div>
+
+                            <div class="actions">
+
+                                <button class="btn btn-danger btn-small" onclick="deleteMemory('${memory.id}')">× 删除</button>
+
+                            </div>
+
+                        `;
+
+                        listDiv.appendChild(card);
+
+                    });
+
+                }
+
+            } catch (error) {
+
+                console.error('× 加载记忆失败:', error);
+
+            }
+
+        }
+
+
+
+        async function addMemory() {
+
+            const originalStory = document.getElementById('originalStory').value.trim();
+
+            const resultDiv = document.getElementById('addResult');
+
+            const addBtn = document.getElementById('addBtn');
+
+            const addBtnText = document.getElementById('addBtnText');
+
+            
+
+            if (!originalStory) {
+
+                resultDiv.innerHTML = '<div class="error">× 请输入内容</div>';
+
+                return;
+
+            }
+
+            
+
+            addBtn.disabled = true;
+
+            addBtnText.innerHTML = '<span class="loading"></span> AI正在分析...';
+
+            resultDiv.innerHTML = '';
+
+            
+
+            try {
+
+                const response = await fetch('/api/admin/memories', {
+
+                    method: 'POST',
+
+                    headers: {
+
+                        'Content-Type': 'application/json',
+
+                    },
+
+                    body: JSON.stringify({
+
+                        password: 'jyy123',
+
+                        original_story: originalStory
+
+                    })
+
+                });
+
+                
+
+                const data = await response.json();
+
+                
+
+                if (data.code === 0) {
+
+                    resultDiv.innerHTML = '<div class="success">✓ 记忆已添加！AI提取信息：' + (data.data.extracted_info || '无') + '</div>';
+
+                    document.getElementById('originalStory').value = '';
+
+                    loadMemories();
+
+                    
+
+                    setTimeout(() => {
+
+                        resultDiv.innerHTML = '';
+
+                    }, 5000);
+
+                } else {
+
+                    resultDiv.innerHTML = '<div class="error">× 添加失败：' + data.message + '</div>';
+
+                }
+
+            } catch (error) {
+
+                resultDiv.innerHTML = '<div class="error">× 网络错误</div>';
+
+            } finally {
+
+                addBtn.disabled = false;
+
+                addBtnText.innerHTML = '🤖 AI提取并添加记忆';
+
+            }
+
+        }
+
+
+
+        async function deleteMemory(id) {
+
+            if (!confirm('⚠ 确定要删除这条记忆吗？')) return;
+
+            
+
+            try {
+
+                const response = await fetch(`/api/admin/memory/delete?id=${id}`, {
+
+                    method: 'DELETE'
+
+                });
+
+                
+
+                const data = await response.json();
+
+                
+
+                if (data.code === 0) {
+
+                    alert('✓ 删除成功');
+
+                    loadMemories();
+
+                } else {
+
+                    alert('× 删除失败：' + data.message);
+
+                }
+
+            } catch (error) {
+
+                alert('× 网络错误');
+
+            }
+
+        }
+
+
+
+        // 按回车登录
+
+        document.getElementById('password').addEventListener('keypress', function(e) {
+
+            if (e.key === 'Enter') {
+
+                login();
+
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>
+

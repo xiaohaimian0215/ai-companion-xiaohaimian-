@@ -1,0 +1,788 @@
+
+"""
+
+AI情感伴侣 - HTTP服务
+
+提供RESTful API接口，方便多平台接入
+
+"""
+
+from flask import Flask, request, jsonify, render_template
+
+from flask_cors import CORS
+
+from langchain_core.messages import HumanMessage, SystemMessage, AIMessage
+
+import os
+
+import sys
+
+import json
+
+
+
+# 添加项目根目录到路径
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
+
+
+
+from agents.agent import build_agent, add_ai_memory, list_all_ai_memories
+
+
+
+app = Flask(__name__, template_folder='templates')
+
+CORS(app)
+
+
+
+# 全局Agent实例
+
+agent = None
+
+system_prompt = None
+
+
+
+
+
+def load_system_prompt():
+
+    """加载系统提示词"""
+
+    global system_prompt
+
+    if system_prompt is None:
+
+        config_path = os.path.join(os.path.dirname(__file__), '..', 'config', 'agent_llm_config.json')
+
+        with open(config_path, 'r', encoding='utf-8') as f:
+
+            cfg = json.load(f)
+
+            system_prompt = cfg.get("sp", "")
+
+    return system_prompt
+
+
+
+
+
+def get_agent():
+
+    """获取或创建Agent实例"""
+
+    global agent
+
+    if agent is None:
+
+        agent = build_agent()
+
+    return agent
+
+
+
+
+
+@app.route('/', methods=['GET'])
+
+def index():
+
+    """首页"""
+
+    return render_template("index.html")
+
+
+
+
+
+@app.route('/health', methods=['GET'])
+
+def health():
+
+    """健康检查"""
+
+    return jsonify({
+
+        "status": "ok",
+
+        "service": "AI情感伴侣",
+
+        "agent_status": "ready"
+
+    })
+
+
+
+
+
+@app.route('/api/chat', methods=['POST'])
+
+def chat():
+
+    """普通对话接口"""
+
+    try:
+
+        data = request.json
+
+        message = data.get('message', '')
+
+        user_id = data.get('user_id', 'default_user')
+
+        conversation_id = data.get('conversation_id', f'conv_{user_id}')
+
+        
+
+        if not message:
+
+            return jsonify({
+
+                "code": -1,
+
+                "message": "消息不能为空",
+
+                "data": None
+
+            }), 400
+
+        
+
+        # 加载系统提示词
+
+        sp = load_system_prompt()
+
+        
+
+        # 调用Agent
+
+        agent_instance = get_agent()
+
+        config = {
+
+            "configurable": {
+
+                "thread_id": conversation_id
+
+            }
+
+        }
+
+        
+
+        # 初始化状态，包含 system_prompt
+
+        initial_state = {
+
+            "messages": [HumanMessage(content=message)],
+
+            "system_prompt": sp,
+
+            "tool_call_count": 0
+
+        }
+
+        
+
+        response = agent_instance.invoke(initial_state, config=config)
+
+        
+
+        # 提取AI回复
+
+        ai_content = "抱歉，我现在无法回应"
+
+        
+
+        # 返回值是 dict 类型
+
+        if isinstance(response, dict) and 'messages' in response:
+
+            messages = response['messages']
+
+            # 从后往前找第一条 AIMessage
+
+            for msg in reversed(messages):
+
+                if isinstance(msg, AIMessage):
+
+                    content = msg.content if isinstance(msg.content, str) else str(msg.content)
+
+                    if content and content.strip():
+
+                        ai_content = content
+
+                        break
+
+        
+
+        # 保存用户记忆到数据库
+
+        try:
+
+            from tools.memory_manager import save_user_memory
+
+            save_user_memory.invoke({"user_id": user_id, "content": message, "memory_type": "general"})
+
+        except Exception as e:
+
+            # 记忆保存失败不影响对话
+
+            print(f"保存用户记忆失败: {e}")
+
+
+
+        return jsonify({
+
+            "code": 0,
+
+            "message": "success",
+
+            "data": {
+
+                "user_id": user_id,
+
+                "response": ai_content,
+
+                "conversation_id": conversation_id
+
+            }
+
+        })
+
+        
+
+    except Exception as e:
+
+        import traceback
+
+        print(f"错误: {traceback.format_exc()}")
+
+        return jsonify({
+
+            "code": -1,
+
+            "message": f"处理失败: {str(e)}",
+
+            "data": {
+
+                "error": traceback.format_exc()
+
+            }
+
+        }), 500
+
+
+
+
+
+@app.route('/api/chat/stream', methods=['POST'])
+
+def chat_stream():
+
+    """流式对话接口"""
+
+    try:
+
+        data = request.json
+
+        message = data.get('message', '')
+
+        user_id = data.get('user_id', 'default_user')
+
+        conversation_id = data.get('conversation_id', f'conv_{user_id}')
+
+        
+
+        if not message:
+
+            return jsonify({
+
+                "code": -1,
+
+                "message": "消息不能为空"
+
+            }), 400
+
+        
+
+        def generate():
+
+            """生成流式响应"""
+
+            try:
+
+                agent_instance = get_agent()
+
+                sp = load_system_prompt()
+
+                config = {"configurable": {"thread_id": conversation_id}}
+
+                
+
+                initial_state = {
+
+                    "messages": [HumanMessage(content=message)],
+
+                    "system_prompt": sp,
+
+                    "tool_call_count": 0
+
+                }
+
+                
+
+                # 流式调用
+
+                for chunk in agent_instance.stream(initial_state, config=config):
+
+                    if 'messages' in chunk and chunk['messages']:
+
+                        msg = chunk['messages'][-1]
+
+                        if isinstance(msg, AIMessage):
+
+                            content = msg.content if isinstance(msg.content, str) else str(msg.content)
+
+                            if content:
+
+                                yield f"data: {json.dumps({'content': content, 'type': 'message'})}\n\n"
+
+                    
+
+                    yield f": heartbeat\n\n"
+
+                
+
+                yield f"data: {json.dumps({'type': 'done'})}\n\n"
+
+                
+
+            except Exception as e:
+
+                yield f"data: {json.dumps({'type': 'error', 'message': str(e)})}\n\n"
+
+        
+
+        from flask import Response
+
+        return Response(
+
+            generate(),
+
+            mimetype='text/event-stream',
+
+            headers={
+
+                'Cache-Control': 'no-cache',
+
+                'X-Accel-Buffering': 'no'
+
+            }
+
+        )
+
+        
+
+    except Exception as e:
+
+        return jsonify({
+
+            "code": -1,
+
+            "message": f"流式对话失败: {str(e)}"
+
+        }), 500
+
+
+
+
+
+@app.errorhandler(404)
+
+def not_found(error):
+
+    """404错误处理"""
+
+    return jsonify({
+
+        "code": -1,
+
+        "message": "接口不存在",
+
+        "data": None
+
+    }), 404
+
+
+
+
+
+
+
+
+
+
+
+# ============================
+
+# 记忆管理接口
+
+# ============================
+
+
+
+@app.route('/api/admin/memories', methods=['GET', 'POST'])
+
+def manage_memories():
+
+    """记忆管理接口"""
+
+    try:
+
+        from agents.agent import list_all_ai_memories, add_ai_memory, extract_memory_from_story
+
+        
+
+        if request.method == 'GET':
+
+            # 获取记忆列表
+
+            password = request.args.get('password')
+
+            if password != 'jyy123':
+
+                return jsonify({
+
+                    "code": -1,
+
+                    "message": "密码错误"
+
+                }), 401
+
+            
+
+            memories = list_all_ai_memories()
+
+            # 解析记忆列表，返回结构化数据
+
+            import re
+
+            memory_list = []
+
+            lines_list = memories.split('\n\n')
+
+            for line in lines_list:
+
+                if not line.strip():
+
+                    continue
+
+                # 解析格式: [创建时间] 年龄段: 故事\n提取信息: 信息
+
+                match = re.search(r'\[([^\]]+)\]\s*(.+?):\s*(.+?)\n提取信息:\s*(.+)', line, re.DOTALL)
+
+                if match:
+
+                    memory_list.append({
+
+                        "created_at": match.group(1),
+
+                        "age_period": match.group(2).strip(),
+
+                        "original_story": match.group(3).strip(),
+
+                        "extracted_info": match.group(4).strip(),
+
+                        "id": f"mem_{hash(line)}"
+
+                    })
+
+            
+
+            return jsonify({
+
+                "code": 0,
+
+                "message": "success",
+
+                "data": memory_list
+
+            })
+
+        
+
+        elif request.method == 'POST':
+            # 添加新记忆 - AI自动提取信息
+            data = request.get_json()
+            if data.get('password') != 'jyy123':
+                return jsonify({
+                    "code": -1,
+                    "message": "密码错误"
+                }), 401
+            
+            original_story = data.get('original_story')
+            
+            if not original_story:
+                return jsonify({
+                    "code": -1,
+                    "message": "缺少必要参数：original_story"
+                }), 400
+            
+            # 调用AI提取记忆信息
+            try:
+                extracted = extract_memory_from_story(original_story, '自动')
+                
+                # 解析提取结果
+                age_period = "未知"
+                extracted_info = ""
+                
+                # 提取年龄段
+                if "年龄段:" in extracted:
+                    idx = extracted.find("年龄段:") + 4
+                    end_idx = extracted.find("\n", idx)
+                    if end_idx == -1:
+                        end_idx = len(extracted)
+                    age_period = extracted[idx:end_idx].strip()
+                
+                # 提取信息
+                if "提取信息:" in extracted:
+                    idx = extracted.find("提取信息:") + 5
+                    extracted_info = extracted[idx:].strip()
+                else:
+                    extracted_info = extracted
+                
+                # 添加到数据库
+                result = add_ai_memory(original_story, age_period)
+                
+                return jsonify({
+                    "code": 0,
+                    "message": "success",
+                    "data": {
+                        "result": result,
+                        "age_period": age_period,
+                        "extracted_info": extracted_info
+                    }
+                })
+                
+            except Exception as e:
+                import traceback
+                return jsonify({
+                    "code": -1,
+                    "message": f"AI提取失败: {str(e)}",
+                    "data": {
+                        "error": traceback.format_exc()
+                    }
+                }), 500
+
+            
+
+    except Exception as e:
+
+        import traceback
+
+        return jsonify({
+
+            "code": -1,
+
+            "message": f"操作失败: {str(e)}",
+
+            "data": {
+
+                "error": traceback.format_exc()
+
+            }
+
+        }), 500
+
+
+
+
+
+
+
+@app.route("/memories", methods=["GET"])
+def memories():
+    """记忆管理页面"""
+    return render_template("memories.html")
+
+if __name__ == '__main__':
+
+    print("=" * 60)
+
+    print("AI情感伴侣 HTTP服务启动中...")
+
+    print("=" * 60)
+
+    print(f"服务地址: http://0.0.0.0:8000")
+
+    print(f"健康检查: http://localhost:8000/health")
+
+    print(f"对话接口: http://localhost:8000/api/chat")
+
+    print(f"流式接口: http://localhost:8000/api/chat/stream")
+
+    print("=" * 60)
+
+    app.run(host='0.0.0.0', port=8000, debug=False)
+
+
+
+
+
+
+# ============================
+
+# 后端管理接口
+
+# ============================
+
+
+
+@app.route('/api/admin/memory/add', methods=['POST'])
+
+def add_memory():
+
+    """
+
+    添加AI记忆接口
+
+    
+
+    请求格式：
+
+    {
+
+        "story": "今天我和贾于扬在操场上散步...",
+
+        "age_period": "青年"
+
+    }
+
+    """
+
+    try:
+
+        data = request.json
+
+        story = data.get('story', '')
+
+        age_period = data.get('age_period', '未知')
+
+        
+
+        if not story:
+
+            return jsonify({
+
+                "code": -1,
+
+                "message": "故事内容不能为空",
+
+                "data": None
+
+            }), 400
+
+        
+
+        # 调用记忆添加函数
+
+        result = add_ai_memory(story, age_period)
+
+        
+
+        return jsonify({
+
+            "code": 0,
+
+            "message": "success",
+
+            "data": {
+
+                "result": result
+
+            }
+
+        })
+
+        
+
+    except Exception as e:
+
+        import traceback
+
+        return jsonify({
+
+            "code": -1,
+
+            "message": f"添加记忆失败: {str(e)}",
+
+            "data": {
+
+                "error": traceback.format_exc()
+
+            }
+
+        }), 500
+
+
+
+
+
+@app.route('/api/admin/memory/list', methods=['GET'])
+
+def list_memories():
+
+    """列出所有AI记忆接口"""
+
+    try:
+
+        result = list_all_ai_memories()
+
+        
+
+        return jsonify({
+
+            "code": 0,
+
+            "message": "success",
+
+            "data": {
+
+                "memories": result
+
+            }
+
+        })
+
+        
+
+    except Exception as e:
+
+        import traceback
+
+        return jsonify({
+
+            "code": -1,
+
+            "message": f"获取记忆失败: {str(e)}",
+
+            "data": {
+
+                "error": traceback.format_exc()
+
+            }
+
+        }), 500
+
+
+
+
+
+
+
+    """记忆管理页面"""
+
+    return render_template("memories.html")
+
